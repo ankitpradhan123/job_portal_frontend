@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Navyan Jobs — Design System
+   Minimalist: white surfaces, single forest-green accent, single sans family.
+   ========================================================================= */
+
+:root {
+  --bg:         #ffffff;
+  --bg-tint:    #eef9ed;
+  --surface:    #ffffff;
+  --surface-2:  #fafafa;
+  --surface-3:  #f4f4f5;
+
+  --ink:        #0a0a0a;
+  --ink-2:      #2a2a2a;
+  --muted:      #71717a;
+  --muted-2:    #a1a1aa;
+  --line:       #ececec;
+  --line-2:     #d4d4d8;
+
+  --accent:        #0e4d2a;
+  --accent-2:      #166236;
+  --accent-3:      #093720;
+  --accent-soft:   #e3efe6;
+  --accent-bright: #1cc141;
+  --accent-bright-2: #16a637;
+  --accent-tint:   #d3f5d6;
+  --accent-ink:    #ffffff;
+
+  --warn:        #92400e;
+  --warn-soft:   #fef3c7;
+  --info:        #1e40af;
+  --info-soft:   #dbeafe;
+  --danger:      #991b1b;
+  --danger-soft: #fee2e2;
+  --success:     #166534;
+  --success-soft:#dcfce7;
+
+  --font-sans:    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --r-xs:   4px;
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   14px;
+  --r-xl:   20px;
+  --r-pill: 999px;
+
+  --sh-0: none;
+  --sh-1: 0 0 0 1px rgba(0,0,0,0.04);
+  --sh-2: 0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+  --sh-3: 0 2px 4px rgba(0,0,0,0.04), 0 24px 60px -12px rgba(0,0,0,0.12);
+}
+
+[data-theme="dark"] {
+  --navbar-bg:  rgba(10,10,10,0.88);
+  --bg:         #0a0a0a;
+  --bg-tint:    #0a140d;
+  --surface:    #111111;
+  --surface-2:  #161616;
+  --surface-3:  #1c1c1c;
+  --ink:        #fafafa;
+  --ink-2:      #d4d4d8;
+  --muted:      #8a8a8a;
+  --muted-2:    #5a5a5a;
+  --line:       #222222;
+  --line-2:     #2e2e2e;
+  --accent:        #2f8a55;
+  --accent-2:      #3aa468;
+  --accent-3:      #246b40;
+  --accent-soft:   #122218;
+  --accent-bright: #4ade80;
+  --accent-bright-2: #3bcc6a;
+  --accent-tint:   #14271d;
+  --warn-soft:   #2a1d0a;
+  --info-soft:   #0e1a2e;
+  --danger-soft: #2a0f0f;
+  --success-soft:#0e2218;
+  --sh-1: 0 0 0 1px rgba(255,255,255,0.06);
+  --sh-2: 0 1px 2px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.4);
+  --sh-3: 0 2px 4px rgba(0,0,0,0.4), 0 24px 60px -12px rgba(0,0,0,0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  font-feature-settings: "ss01", "cv11", "cv03";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+
+button, input, textarea, select { font-family: inherit; color: inherit; }
+
+/* ── Display / Wordmark ─────────────────────────────────────────────────── */
+.nv-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.0;
+  color: var(--ink);
+}
+.nv-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.nv-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; height: 38px; padding: 0 16px;
+  border-radius: var(--r-md); border: 1px solid transparent;
+  font-size: 13.5px; font-weight: 500; letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s, transform .08s;
+  white-space: nowrap; text-decoration: none;
+}
+.nv-btn:active { transform: translateY(0.5px); }
+.nv-btn:disabled { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
+.nv-btn-primary { background: var(--ink); color: var(--bg); }
+.nv-btn-primary:hover { background: var(--ink-2); }
+.nv-btn-accent  { background: var(--accent); color: var(--accent-ink); }
+.nv-btn-accent:hover  { background: var(--accent-2); }
+.nv-btn-ghost   { background: transparent; color: var(--ink); }
+.nv-btn-ghost:hover   { background: var(--surface-2); }
+.nv-btn-outline { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.nv-btn-outline:hover { border-color: var(--line-2); background: var(--surface-2); }
+.nv-btn-sm { height: 30px; padding: 0 11px; font-size: 12.5px; border-radius: var(--r-sm); }
+.nv-btn-lg { height: 46px; padding: 0 22px; font-size: 14.5px; border-radius: var(--r-md); }
+
+/* ── Chip ───────────────────────────────────────────────────────────────── */
+.nv-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 11px; border-radius: var(--r-pill);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 500; letter-spacing: -0.005em;
+  cursor: pointer; transition: background .12s, border-color .12s, color .12s;
+}
+.nv-chip:hover { background: var(--surface-2); border-color: var(--line-2); }
+.nv-chip.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.nv-chip.is-active .nv-chip-count { color: rgba(255,255,255,.6); }
+.nv-chip-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ── Tag ────────────────────────────────────────────────────────────────── */
+.nv-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 22px; padding: 0 8px; border-radius: var(--r-pill);
+  background: var(--surface-3); color: var(--ink-2);
+  font-size: 11.5px; font-weight: 500; letter-spacing: -0.005em; white-space: nowrap;
+}
+.nv-tag-accent  { background: var(--accent-soft);   color: var(--accent); }
+.nv-tag-warn    { background: var(--warn-soft);      color: var(--warn); }
+.nv-tag-info    { background: var(--info-soft);      color: var(--info); }
+.nv-tag-success { background: var(--success-soft);   color: var(--success); }
+.nv-tag-danger  { background: var(--danger-soft);    color: var(--danger); }
+.nv-tag-outline { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.nv-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+/* ── Input ──────────────────────────────────────────────────────────────── */
+.nv-input {
+  width: 100%; height: 42px; padding: 0 14px;
+  border-radius: var(--r-md); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink);
+  font-size: 13.5px; letter-spacing: -0.005em;
+  transition: border-color .12s, box-shadow .12s; outline: none;
+}
+.nv-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.nv-input::placeholder { color: var(--muted-2); }
+.nv-textarea {
+  width: 100%; padding: 10px 14px;
+  border-radius: var(--r-md); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink);
+  font-size: 13.5px; letter-spacing: -0.005em;
+  transition: border-color .12s, box-shadow .12s; outline: none;
+  resize: vertical; min-height: 80px;
+}
+.nv-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* ── Switch ─────────────────────────────────────────────────────────────── */
+.nv-switch {
+  width: 34px; height: 20px; border-radius: 999px;
+  background: var(--line-2); position: relative;
+  cursor: pointer; transition: background .15s; flex: 0 0 auto;
+  display: inline-block; border: none;
+}
+.nv-switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); transition: left .15s;
+}
+.nv-switch.is-on { background: var(--accent); }
+.nv-switch.is-on::after { left: 16px; }
+
+/* ── Logo / Avatar ──────────────────────────────────────────────────────── */
+.nv-logo {
+  width: 44px; height: 44px; border-radius: var(--r-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 16px; color: #fff;
+  letter-spacing: -0.01em; flex: 0 0 auto; overflow: hidden;
+}
+.nv-logo-sm { width: 32px; height: 32px; border-radius: 8px; font-size: 12.5px; }
+.nv-logo-lg { width: 60px; height: 60px; border-radius: var(--r-lg); font-size: 22px; }
+
+/* ── Misc ───────────────────────────────────────────────────────────────── */
+.nv-divider { height: 1px; background: var(--line); }
+.nv-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.nv-mono { font-family: var(--font-mono); }
+.nv-scroll { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.nv-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.nv-scroll::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 4px; }
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes nv-fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.nv-fade-up { animation: nv-fade-up .35s ease both; }
+@keyframes nv-spin { to { transform: rotate(360deg); } }
+
+/* ── Modal backdrop ─────────────────────────────────────────────────────── */
+.nv-backdrop {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0,0,0,0.3);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.nv-modal {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-xl); padding: 28px;
+  width: 100%; max-width: 480px;
+  box-shadow: var(--sh-3);
+}
+
+/* ── Toast ──────────────────────────────────────────────────────────────── */
+.nv-toast-container {
+  position: fixed; bottom: 24px; right: 24px; z-index: 100;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.nv-toast {
+  padding: 12px 18px; border-radius: var(--r-md);
+  background: var(--ink); color: var(--bg);
+  font-size: 13px; font-weight: 500;
+  box-shadow: var(--sh-3);
+  animation: nv-fade-up .2s ease both;
+}
+.nv-toast-success { background: var(--success); }
+.nv-toast-danger  { background: var(--danger); }
