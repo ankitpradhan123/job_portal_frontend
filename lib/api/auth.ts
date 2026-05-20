@@ -1,5 +1,7 @@
 import client from './client';
-import type { User, UserPreferences } from '@/lib/types/user';
+import type { User, UserPreferences, UserProfile } from '@/lib/types/user';
+
+type UpdateMePayload = Omit<Partial<User>, 'profile'> & { profile?: Partial<UserProfile> };
 
 export interface LoginResponse {
   user: User;
@@ -17,7 +19,7 @@ export const authApi = {
   getMe: () =>
     client.get<User>('/api/auth/me/'),
 
-  updateMe: (data: Partial<User> & { profile?: Partial<User['profile']> }) =>
+  updateMe: (data: UpdateMePayload) =>
     client.patch<User>('/api/auth/me/', data),
 
   getPreferences: () =>

@@ -1,13 +1,15 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { jobsApi } from '@/lib/api/jobs';
+import type { SavedJob } from '@/lib/types/job';
+
+function toList<T>(d: unknown): T[] {
+  return Array.isArray(d) ? d : ((d as { results?: T[] })?.results ?? []);
+}
 
 export function useSavedJobs() {
   return useQuery({
     queryKey: ['jobs', 'saved'],
-    queryFn: () => jobsApi.savedList().then((r) => {
-      const d = r.data as unknown;
-      return Array.isArray(d) ? d : ((d as { results?: typeof d })?.results ?? []);
-    }),
+    queryFn: () => jobsApi.savedList().then((r) => toList<SavedJob>(r.data)),
   });
 }
 

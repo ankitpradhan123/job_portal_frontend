@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { authApi } from '@/lib/api/auth';
 import { useAuthStore } from '@/lib/store/authStore';
-import type { User, UserPreferences } from '@/lib/types/user';
+import type { User, UserPreferences, UserProfile } from '@/lib/types/user';
 
 export function useMe() {
   const accessToken = useAuthStore((s) => s.accessToken);
@@ -24,7 +24,7 @@ export function usePreferences() {
 export function useUpdateMe() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (data: Partial<User> & { profile?: Partial<User['profile']> }) =>
+    mutationFn: (data: Omit<Partial<User>, 'profile'> & { profile?: Partial<UserProfile> }) =>
       authApi.updateMe(data).then((r) => r.data),
     onSuccess: (data) => {
       qc.setQueryData(['auth', 'me'], data);
