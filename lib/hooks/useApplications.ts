@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { jobsApi } from '@/lib/api/jobs';
-import type { ApplicationStatus } from '@/lib/types/job';
+import type { ApplicationStatus, JobApplication } from '@/lib/types/job';
 
 function toList<T>(d: unknown): T[] {
   return Array.isArray(d) ? d : ((d as { results?: T[] })?.results ?? []);
@@ -9,7 +9,7 @@ function toList<T>(d: unknown): T[] {
 export function useApplications() {
   return useQuery({
     queryKey: ['jobs', 'applications'],
-    queryFn: () => jobsApi.applicationsList().then((r) => toList(r.data)),
+    queryFn: () => jobsApi.applicationsList().then((r) => toList<JobApplication>(r.data)),
   });
 }
 
