@@ -63,12 +63,12 @@ export default function ApplicationsPage() {
   if (isLoading) return <PageSpinner />;
 
   return (
-    <div style={{ padding: '32px 32px 64px', maxWidth: 1400, margin: '0 auto' }}>
+    <div className="nv-page-xl">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 28 }}>
+      <div className="nv-page-header" style={{ marginBottom: 28 }}>
         <div>
           <span className="nv-eyebrow">Pipeline</span>
-          <h1 className="nv-display" style={{ fontSize: 44, lineHeight: 1.05, letterSpacing: '-0.02em', margin: '8px 0 6px' }}>
+          <h1 className="nv-display" style={{ fontSize: 'clamp(28px, 5vw, 44px)', lineHeight: 1.05, letterSpacing: '-0.02em', margin: '8px 0 6px' }}>
             Your applications
           </h1>
           <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
@@ -81,13 +81,8 @@ export default function ApplicationsPage() {
       </div>
 
       {/* Funnel stats */}
-      <div
-        style={{
-          display: 'grid', gridTemplateColumns: 'repeat(5, 1fr) auto',
-          background: 'var(--surface)', border: '1px solid var(--line)',
-          borderRadius: 14, marginBottom: 24, overflow: 'hidden',
-        }}
-      >
+      <div className="nv-funnel-wrap">
+      <div className="nv-funnel-grid">
         {STATUSES.map((s, i) => (
           <div
             key={s.id}
@@ -116,6 +111,7 @@ export default function ApplicationsPage() {
           </div>
         </div>
       </div>
+      </div>{/* end nv-funnel-wrap */}
 
       {/* Board */}
       {applications.length === 0 ? (
@@ -125,11 +121,13 @@ export default function ApplicationsPage() {
           cta={<Link href="/jobs" className="nv-btn nv-btn-sm nv-btn-accent">Find jobs →</Link>}
         />
       ) : (
-        <KanbanBoard
-          applications={applications}
-          onStatusChange={handleStatusChange}
-          onCardClick={openCard}
-        />
+        <div className="nv-kanban-wrap">
+          <KanbanBoard
+            applications={applications}
+            onStatusChange={handleStatusChange}
+            onCardClick={openCard}
+          />
+        </div>
       )}
 
       {/* Slide-over panel */}
@@ -139,15 +137,7 @@ export default function ApplicationsPage() {
             style={{ position: 'fixed', inset: 0, zIndex: 40, background: 'rgba(0,0,0,0.2)' }}
             onClick={() => setSelectedApp(null)}
           />
-          <div
-            style={{
-              position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 50,
-              width: 400, background: 'var(--surface)',
-              borderLeft: '1px solid var(--line)', boxShadow: 'var(--sh-3)',
-              padding: 28, display: 'flex', flexDirection: 'column', gap: 20,
-              overflow: 'auto',
-            }}
-          >
+          <div className="nv-slide-over">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h2 className="nv-display" style={{ fontSize: 20, letterSpacing: '-0.015em', margin: 0 }}>
                 Application

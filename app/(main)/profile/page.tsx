@@ -139,12 +139,12 @@ export default function ProfilePage() {
   const displayName = [me?.first_name, me?.last_name].filter(Boolean).join(' ') || me?.email || '';
 
   return (
-    <div style={{ maxWidth: 720, margin: '0 auto', padding: '32px 32px 120px' }}>
+    <div className="nv-page-sm">
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 32 }}>
         <Avatar name={displayName} size="lg" />
         <div>
-          <h1 className="nv-display" style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: '-0.02em', margin: '0 0 4px' }}>
+          <h1 className="nv-display" style={{ fontSize: 'clamp(24px, 5vw, 36px)', lineHeight: 1.1, letterSpacing: '-0.02em', margin: '0 0 4px' }}>
             {displayName || 'Your profile'}
           </h1>
           <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>{me?.email}</p>
@@ -207,7 +207,9 @@ export default function ProfilePage() {
           style={{
             position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 30,
             background: 'var(--surface)', borderTop: '1px solid var(--line)',
-            padding: '14px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+            padding: '14px 16px',
+            paddingBottom: 'max(14px, env(safe-area-inset-bottom, 0px))',
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             boxShadow: '0 -4px 24px rgba(0,0,0,0.06)',
           }}
         >
@@ -299,7 +301,7 @@ function ProfileTab({
   return (
     <div style={{ display: 'grid', gap: 24 }}>
       <Card title="Basic info">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+        <div className="nv-col-2">
           <Field label="First name">
             <input className="nv-input" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="Ada" />
           </Field>
@@ -316,7 +318,7 @@ function ProfileTab({
       </Card>
 
       <Card title="Work details">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+        <div className="nv-col-2">
           <Field label="Current company">
             <input className="nv-input" value={currentCompany} onChange={(e) => setCurrentCompany(e.target.value)} placeholder="Acme Inc." />
           </Field>
@@ -387,7 +389,7 @@ function PrefsTab({ emailAlerts, setEmailAlerts, alertFreq, setAlertFreq, jobTyp
       </Card>
 
       <Card title="Job type preferences">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        <div className="nv-col-2" style={{ gap: 10 }}>
           {JOB_TYPES.map((jt) => (
             <label
               key={jt.value}

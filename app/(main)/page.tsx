@@ -22,13 +22,13 @@ export default function HomePage() {
   const { mutate: unsave } = useUnsaveJob();
 
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', padding: '48px 32px 80px' }}>
+    <div className="nv-page-lg">
       {/* Hero */}
       <div style={{ textAlign: 'center', marginBottom: 48 }}>
         <span className="nv-eyebrow">Discover</span>
         <h1
           className="nv-display"
-          style={{ fontSize: 64, lineHeight: 1.0, letterSpacing: '-0.045em', margin: '14px 0 20px' }}
+          style={{ fontSize: 'clamp(36px, 8vw, 64px)', lineHeight: 1.0, letterSpacing: '-0.045em', margin: '14px 0 20px' }}
         >
           Find your next role.
         </h1>

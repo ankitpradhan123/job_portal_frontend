@@ -26,7 +26,7 @@ export default function CompanyDetailPage() {
   if (!company) return <div style={{ padding: 64, textAlign: 'center', color: 'var(--muted)' }}>Company not found.</div>;
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '24px 32px 64px' }}>
+    <div className="nv-page-md">
       {/* Breadcrumb */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--muted)', marginBottom: 24 }}>
         <Link href="/companies" style={{ color: 'var(--muted)', textDecoration: 'none' }}>← Companies</Link>
@@ -40,7 +40,7 @@ export default function CompanyDetailPage() {
           <CompanyLogo name={company.name} logoUrl={company.logo_url} size="lg" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
-              <h1 className="nv-display" style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: '-0.02em', margin: 0 }}>
+              <h1 className="nv-display" style={{ fontSize: 'clamp(22px, 4vw, 36px)', lineHeight: 1.1, letterSpacing: '-0.02em', margin: 0 }}>
                 {company.name}
               </h1>
               <span className="nv-tag">{company.industry}</span>

@@ -53,174 +53,213 @@ export function Navbar({ savedCount = 0 }: { savedCount?: number }) {
     : '…';
 
   return (
-    <header
-      style={{
-        position: 'sticky', top: 0, zIndex: 30,
-        background: 'var(--navbar-bg, rgba(255,255,255,0.88))',
-        backdropFilter: 'blur(10px)',
-        borderBottom: '1px solid var(--line)',
-      }}
-    >
-      <div
+    <>
+      <header
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'auto 1fr auto',
-          alignItems: 'center', gap: 24,
-          padding: '14px 32px',
+          position: 'sticky', top: 0, zIndex: 30,
+          background: 'var(--navbar-bg, rgba(255,255,255,0.88))',
+          backdropFilter: 'blur(10px)',
+          borderBottom: '1px solid var(--line)',
         }}
       >
-        {/* Left: logo + nav */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
-          <Link href="/" style={{ textDecoration: 'none' }}>
-            <Wordmark size={24} />
-          </Link>
-          <nav style={{ display: 'flex', gap: 2 }}>
-            {NAV.map(({ href, label, icon: Icon }) => {
-              const active = pathname === href || pathname.startsWith(href + '/');
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  style={{
-                    display: 'inline-flex', alignItems: 'center', gap: 7,
-                    height: 34, padding: '0 12px', borderRadius: 10,
-                    background: active ? 'var(--surface)' : 'transparent',
-                    color: active ? 'var(--ink)' : 'var(--muted)',
-                    fontSize: 13, fontWeight: 500,
-                    textDecoration: 'none',
-                    boxShadow: active ? 'var(--sh-1)' : 'none',
-                    transition: 'background .15s, color .15s',
-                  }}
-                >
-                  <Icon />
-                  {label}
-                  {href === '/saved' && savedCount > 0 && (
-                    <span
-                      style={{
-                        fontSize: 11, padding: '0 6px', height: 18, borderRadius: 999,
-                        background: active ? 'var(--accent-soft)' : 'var(--surface-3)',
-                        color: active ? 'var(--accent)' : 'var(--muted)',
-                        display: 'inline-flex', alignItems: 'center',
-                        fontVariantNumeric: 'tabular-nums',
-                      }}
-                    >
-                      {savedCount}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
+        <div className="nv-navbar-grid">
+          {/* Left: logo + nav */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
+            <Link href="/" style={{ textDecoration: 'none' }}>
+              <Wordmark size={24} />
+            </Link>
+            <nav className="nv-hide-mobile" style={{ display: 'flex', gap: 2 }}>
+              {NAV.map(({ href, label, icon: Icon }) => {
+                const active = pathname === href || pathname.startsWith(href + '/');
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    style={{
+                      display: 'inline-flex', alignItems: 'center', gap: 7,
+                      height: 34, padding: '0 12px', borderRadius: 10,
+                      background: active ? 'var(--surface)' : 'transparent',
+                      color: active ? 'var(--ink)' : 'var(--muted)',
+                      fontSize: 13, fontWeight: 500,
+                      textDecoration: 'none',
+                      boxShadow: active ? 'var(--sh-1)' : 'none',
+                      transition: 'background .15s, color .15s',
+                    }}
+                  >
+                    <Icon />
+                    {label}
+                    {href === '/saved' && savedCount > 0 && (
+                      <span
+                        style={{
+                          fontSize: 11, padding: '0 6px', height: 18, borderRadius: 999,
+                          background: active ? 'var(--accent-soft)' : 'var(--surface-3)',
+                          color: active ? 'var(--accent)' : 'var(--muted)',
+                          display: 'inline-flex', alignItems: 'center',
+                          fontVariantNumeric: 'tabular-nums',
+                        }}
+                      >
+                        {savedCount}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
 
-        {/* Center: search shortcut */}
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <Link
-            href="/jobs"
-            style={{
-              position: 'relative',
-              width: '100%', maxWidth: 460,
-              display: 'flex', alignItems: 'center',
-              textDecoration: 'none',
-            }}
-          >
-            <SearchIcon
-              style={{ position: 'absolute', left: 14, color: 'var(--muted)', width: 15, height: 15 }}
-            />
-            <div
-              className="nv-input"
+          {/* Center: search shortcut — desktop only */}
+          <div className="nv-hide-mobile" style={{ display: 'flex', justifyContent: 'center' }}>
+            <Link
+              href="/jobs"
               style={{
-                height: 38, paddingLeft: 38, fontSize: 13, cursor: 'text',
-                display: 'flex', alignItems: 'center', color: 'var(--muted-2)',
+                position: 'relative',
+                width: '100%', maxWidth: 460,
+                display: 'flex', alignItems: 'center',
+                textDecoration: 'none',
               }}
             >
-              Search for roles, companies, skills…
-            </div>
-            <span
-              style={{
-                position: 'absolute', right: 10,
-                fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--muted)',
-                padding: '2px 6px', borderRadius: 4,
-                background: 'var(--surface-2)', border: '1px solid var(--line)',
-              }}
-            >
-              ⌘K
-            </span>
-          </Link>
-        </div>
-
-        {/* Right: dark toggle + user */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, position: 'relative' }}>
-          <button
-            onClick={toggleDark}
-            title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-            style={{
-              width: 34, height: 34, borderRadius: 10, border: '1px solid var(--line)',
-              background: 'var(--surface)', cursor: 'pointer',
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              color: 'var(--muted)',
-            }}
-          >
-            {dark ? <SunIcon /> : <MoonIcon />}
-          </button>
-
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8,
-              padding: '4px 12px 4px 4px', borderRadius: 999,
-              border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer',
-            }}
-          >
-            <Avatar name={displayName} size="sm" />
-            <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--ink)', maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {displayName}
-            </span>
-            <ChevronDownIcon />
-          </button>
-
-          {menuOpen && (
-            <>
-              <div
-                style={{ position: 'fixed', inset: 0, zIndex: 10 }}
-                onClick={() => setMenuOpen(false)}
+              <SearchIcon
+                style={{ position: 'absolute', left: 14, color: 'var(--muted)', width: 15, height: 15 }}
               />
               <div
+                className="nv-input"
                 style={{
-                  position: 'absolute', top: 'calc(100% + 8px)', right: 0, zIndex: 20,
-                  background: 'var(--surface)', border: '1px solid var(--line)',
-                  borderRadius: 14, boxShadow: 'var(--sh-3)',
-                  width: 200, padding: 6,
+                  height: 38, paddingLeft: 38, fontSize: 13, cursor: 'text',
+                  display: 'flex', alignItems: 'center', color: 'var(--muted-2)',
                 }}
               >
-                <Link
-                  href="/profile"
-                  onClick={() => setMenuOpen(false)}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 8,
-                    padding: '8px 10px', borderRadius: 8,
-                    fontSize: 13, color: 'var(--ink)', textDecoration: 'none',
-                  }}
-                >
-                  <UserIcon /> Profile
-                </Link>
-                <div style={{ height: 1, background: 'var(--line)', margin: '4px 0' }} />
-                <button
-                  onClick={handleLogout}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 8, width: '100%',
-                    padding: '8px 10px', borderRadius: 8,
-                    fontSize: 13, color: 'var(--danger)', background: 'transparent', border: 0, cursor: 'pointer',
-                  }}
-                >
-                  <LogoutIcon /> Sign out
-                </button>
+                Search for roles, companies, skills…
               </div>
-            </>
-          )}
+              <span
+                style={{
+                  position: 'absolute', right: 10,
+                  fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--muted)',
+                  padding: '2px 6px', borderRadius: 4,
+                  background: 'var(--surface-2)', border: '1px solid var(--line)',
+                }}
+              >
+                ⌘K
+              </span>
+            </Link>
+          </div>
+
+          {/* Right: dark toggle + user */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, position: 'relative' }}>
+            <button
+              onClick={toggleDark}
+              title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+              style={{
+                width: 34, height: 34, borderRadius: 10, border: '1px solid var(--line)',
+                background: 'var(--surface)', cursor: 'pointer',
+                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                color: 'var(--muted)',
+              }}
+            >
+              {dark ? <SunIcon /> : <MoonIcon />}
+            </button>
+
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 8,
+                padding: '4px 4px',
+                borderRadius: 999,
+                border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer',
+              }}
+            >
+              <Avatar name={displayName} size="sm" />
+              <span
+                className="nv-hide-mobile"
+                style={{
+                  display: 'inline',
+                  fontSize: 13, fontWeight: 500, color: 'var(--ink)',
+                  maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                  paddingRight: 4,
+                }}
+              >
+                {displayName}
+              </span>
+              <span className="nv-hide-mobile" style={{ display: 'inline-flex', paddingRight: 8 }}>
+                <ChevronDownIcon />
+              </span>
+            </button>
+
+            {menuOpen && (
+              <>
+                <div
+                  style={{ position: 'fixed', inset: 0, zIndex: 10 }}
+                  onClick={() => setMenuOpen(false)}
+                />
+                <div
+                  style={{
+                    position: 'absolute', top: 'calc(100% + 8px)', right: 0, zIndex: 20,
+                    background: 'var(--surface)', border: '1px solid var(--line)',
+                    borderRadius: 14, boxShadow: 'var(--sh-3)',
+                    width: 200, padding: 6,
+                  }}
+                >
+                  <Link
+                    href="/profile"
+                    onClick={() => setMenuOpen(false)}
+                    style={{
+                      display: 'flex', alignItems: 'center', gap: 8,
+                      padding: '8px 10px', borderRadius: 8,
+                      fontSize: 13, color: 'var(--ink)', textDecoration: 'none',
+                    }}
+                  >
+                    <UserIcon /> Profile
+                  </Link>
+                  <div style={{ height: 1, background: 'var(--line)', margin: '4px 0' }} />
+                  <button
+                    onClick={handleLogout}
+                    style={{
+                      display: 'flex', alignItems: 'center', gap: 8, width: '100%',
+                      padding: '8px 10px', borderRadius: 8,
+                      fontSize: 13, color: 'var(--danger)', background: 'transparent', border: 0, cursor: 'pointer',
+                    }}
+                  >
+                    <LogoutIcon /> Sign out
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Bottom navigation — mobile only */}
+      <nav className="nv-bottom-nav" aria-label="Main navigation">
+        <div className="nv-bottom-nav-inner">
+          {NAV.map(({ href, label, icon: Icon }) => {
+            const active = pathname === href || pathname.startsWith(href + '/');
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`nv-bottom-nav-link${active ? ' is-active' : ''}`}
+              >
+                <Icon />
+                <span>{label}</span>
+                {href === '/saved' && savedCount > 0 && (
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: 6,
+                      fontSize: 9, minWidth: 16, height: 16, borderRadius: 999,
+                      background: 'var(--accent)', color: '#fff',
+                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                      fontVariantNumeric: 'tabular-nums', padding: '0 4px',
+                    }}
+                  >
+                    {savedCount}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </>
   );
 }
 

@@ -68,12 +68,12 @@ function JobsContent() {
   const to = Math.min(page * PAGE_SIZE, total);
 
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', padding: '32px 32px 64px' }}>
+    <div className="nv-page-lg" style={{ paddingTop: 32 }}>
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 20 }}>
+      <div className="nv-page-header">
         <div>
           <span className="nv-eyebrow">Discover</span>
-          <h1 className="nv-display" style={{ fontSize: 44, lineHeight: 1.05, letterSpacing: '-0.02em', margin: '8px 0 6px' }}>
+          <h1 className="nv-display" style={{ fontSize: 'clamp(28px, 5vw, 44px)', lineHeight: 1.05, letterSpacing: '-0.02em', margin: '8px 0 6px' }}>
             {filters.q ? `Results for "${filters.q}"` : 'Latest openings'}
           </h1>
           <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>

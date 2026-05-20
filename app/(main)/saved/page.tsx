@@ -39,12 +39,12 @@ export default function SavedPage() {
   })();
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 32px 64px' }}>
+    <div className="nv-page-md">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 24 }}>
+      <div className="nv-page-header">
         <div>
           <span className="nv-eyebrow">Bookmarks</span>
-          <h1 className="nv-display" style={{ fontSize: 44, lineHeight: 1.05, letterSpacing: '-0.02em', margin: '8px 0 6px' }}>
+          <h1 className="nv-display" style={{ fontSize: 'clamp(28px, 5vw, 44px)', lineHeight: 1.05, letterSpacing: '-0.02em', margin: '8px 0 6px' }}>
             Saved jobs
           </h1>
           <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
@@ -81,7 +81,7 @@ export default function SavedPage() {
       {jobs.length > 0 && (
         <div
           style={{
-            display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14,
+            display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 14,
             padding: 18, background: 'var(--surface)', border: '1px solid var(--line)',
             borderRadius: 16, marginBottom: 24,
           }}

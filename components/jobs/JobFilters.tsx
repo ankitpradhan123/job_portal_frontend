@@ -48,6 +48,7 @@ export function JobFilters({ filters, onChange }: JobFiltersProps) {
 
   return (
     <div
+      className="nv-filters-bar"
       style={{
         position: 'sticky', top: 67, zIndex: 20,
         background: 'var(--surface)',
@@ -57,10 +58,10 @@ export function JobFilters({ filters, onChange }: JobFiltersProps) {
       }}
     >
       <div
+        className="nv-scroll"
         style={{
           display: 'flex', alignItems: 'center', gap: 6,
           padding: '10px 32px', overflowX: 'auto',
-          scrollbarWidth: 'none',
         }}
       >
         {/* Where */}

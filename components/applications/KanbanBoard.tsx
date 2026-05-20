@@ -37,14 +37,7 @@ export function KanbanBoard({ applications, onStatusChange, onCardClick }: Kanba
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(5, minmax(220px, 1fr))',
-          gap: 14,
-          alignItems: 'flex-start',
-        }}
-      >
+      <div className="nv-kanban-grid">
         {COLUMNS.map((col) => (
           <KanbanColumn
             key={col.id}

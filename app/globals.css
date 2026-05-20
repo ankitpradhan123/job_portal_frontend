@@ -260,3 +260,188 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
 }
 .nv-toast-success { background: var(--success); }
 .nv-toast-danger  { background: var(--danger); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Mobile responsiveness
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Visibility helpers — use these to show/hide elements per breakpoint */
+@media (max-width: 768px)  { .nv-hide-mobile  { display: none !important; } }
+@media (min-width: 769px)  { .nv-hide-desktop { display: none !important; } }
+
+/* Page containers */
+.nv-page-xl { max-width: 1400px; margin: 0 auto; padding: 32px 32px 64px; }
+.nv-page-lg { max-width: 1200px; margin: 0 auto; padding: 48px 32px 80px; }
+.nv-page-md { max-width: 1100px; margin: 0 auto; padding: 24px 32px 64px; }
+.nv-page-sm { max-width: 720px;  margin: 0 auto; padding: 32px 32px 120px; }
+
+/* Two-column grid that collapses to one column on mobile */
+.nv-col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Navbar inner grid */
+.nv-navbar-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 32px;
+}
+
+/* Login two-column split */
+.nv-login-split  { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.nv-login-panel  { padding: 32px 64px; display: flex; flex-direction: column; background: var(--bg); }
+.nv-login-aside  {
+  position: relative; background: var(--accent); color: #fff;
+  padding: 64px; display: flex; flex-direction: column;
+  justify-content: space-between; overflow: hidden;
+}
+
+/* Page header row: left title / right action */
+.nv-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+/* Job detail: main content + sticky sidebar */
+.nv-detail-grid { display: grid; grid-template-columns: 1fr 340px; gap: 32px; }
+.nv-detail-sidebar { position: sticky; top: 80px; align-self: start; display: grid; gap: 16px; }
+
+/* Stat grid: 4 across (job detail) */
+.nv-stats-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* Funnel stats (applications page) */
+.nv-funnel-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 24px; scrollbar-width: none; }
+.nv-funnel-wrap::-webkit-scrollbar { display: none; }
+.nv-funnel-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Kanban board */
+.nv-kanban-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; scrollbar-width: none; }
+.nv-kanban-wrap::-webkit-scrollbar { display: none; }
+.nv-kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(220px, 1fr));
+  gap: 14px;
+  align-items: flex-start;
+}
+
+/* Application slide-over panel */
+.nv-slide-over {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 50;
+  width: 400px;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--sh-3);
+  padding: 28px;
+  display: flex; flex-direction: column; gap: 20px;
+  overflow: auto;
+}
+
+/* Bottom navigation bar */
+.nv-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 40;
+  background: var(--navbar-bg, rgba(255,255,255,0.95));
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.nv-bottom-nav-inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  height: 56px;
+}
+.nv-bottom-nav-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+  padding: 6px 4px;
+  transition: color .15s;
+}
+.nv-bottom-nav-link.is-active { color: var(--accent); }
+
+/* Filters bar full-bleed (negative margin matches page container padding) */
+@media (max-width: 768px) {
+  .nv-filters-bar { margin-left: -16px !important; margin-right: -16px !important; }
+  .nv-filters-bar > div { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+/* ── @media ≤ 768px ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Page padding — add extra bottom space for bottom nav */
+  .nv-page-xl { padding: 20px 16px 80px; }
+  .nv-page-lg { padding: 24px 16px 80px; }
+  .nv-page-md { padding: 20px 16px 80px; }
+  .nv-page-sm { padding: 20px 16px 80px; }
+
+  /* Navbar */
+  .nv-navbar-grid { grid-template-columns: auto 1fr auto; gap: 8px; padding: 12px 16px; }
+
+  /* Login */
+  .nv-login-split { grid-template-columns: 1fr; }
+  .nv-login-panel { padding: 24px 20px 40px; }
+  .nv-login-aside { display: none !important; }
+
+  /* Page header */
+  .nv-page-header { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .nv-page-header > * { width: 100% !important; max-width: 100% !important; }
+
+  /* Job detail */
+  .nv-detail-grid { grid-template-columns: 1fr; }
+  .nv-detail-sidebar { position: static; }
+  .nv-stats-4 { grid-template-columns: 1fr 1fr; }
+
+  /* Funnel: horizontal scroll on mobile */
+  .nv-funnel-grid { min-width: 620px; border-radius: 14px; }
+
+  /* Kanban: horizontal scroll */
+  .nv-kanban-grid { min-width: 1140px; }
+
+  /* 2-col → 1-col */
+  .nv-col-2 { grid-template-columns: 1fr; }
+
+  /* Bottom nav */
+  .nv-bottom-nav { display: block; }
+
+  /* Slide-over: bottom sheet on mobile */
+  .nv-slide-over {
+    top: auto;
+    right: 0; bottom: 0; left: 0;
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--line);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    max-height: 90vh;
+  }
+
+  /* Modal: bottom sheet on mobile */
+  .nv-backdrop { padding: 0; align-items: flex-end; }
+  .nv-modal {
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+  }
+
+  /* Toast: above bottom nav */
+  .nv-toast-container { bottom: 68px; right: 16px; left: 16px; }
+}

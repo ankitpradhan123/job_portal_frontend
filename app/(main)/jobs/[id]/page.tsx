@@ -70,7 +70,7 @@ export default function JobDetailPage() {
   const expLabel = { entry: 'Entry', mid: 'Mid', senior: 'Senior', lead: 'Lead', executive: 'Executive' }[job.experience_level] ?? job.experience_level;
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '24px 32px 64px' }}>
+    <div className="nv-page-md">
       {/* Breadcrumb */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--muted)', marginBottom: 20 }}>
         <Link href="/jobs" style={{ color: 'var(--muted)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -82,7 +82,7 @@ export default function JobDetailPage() {
         <span style={{ color: 'var(--ink-2)' }}>{job.title}</span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 32 }}>
+      <div className="nv-detail-grid">
         {/* Left */}
         <div>
           <div className="nv-card" style={{ padding: 28, marginBottom: 20 }}>
@@ -94,7 +94,7 @@ export default function JobDetailPage() {
                   <span style={{ color: 'var(--muted-2)' }}>·</span>
                   <span style={{ fontSize: 13, color: 'var(--muted)' }}>{job.company.industry}</span>
                 </div>
-                <h1 className="nv-display" style={{ fontSize: 40, lineHeight: 1.05, letterSpacing: '-0.02em', margin: '0 0 12px' }}>
+                <h1 className="nv-display" style={{ fontSize: 'clamp(24px, 5vw, 40px)', lineHeight: 1.05, letterSpacing: '-0.02em', margin: '0 0 12px' }}>
                   {job.title}
                 </h1>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -112,7 +112,7 @@ export default function JobDetailPage() {
 
             <div className="nv-divider" style={{ margin: '4px 0 18px' }} />
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
+            <div className="nv-stats-4">
               <Stat label="Salary" value={formatSalary(job.salary_min, job.salary_max)} icon="₹" />
               <Stat label="Location" value={job.location} icon="📍" />
               <Stat label="Posted" value={formatRelativeDate(job.posted_at)} icon="🕐" />
@@ -154,7 +154,7 @@ export default function JobDetailPage() {
         </div>
 
         {/* Right: sticky apply sidebar */}
-        <aside style={{ position: 'sticky', top: 80, alignSelf: 'start', display: 'grid', gap: 16 }}>
+        <aside className="nv-detail-sidebar">
           <div className="nv-card" style={{ padding: 22 }}>
             <div style={{ display: 'grid', gap: 8, marginBottom: 18 }}>
               {job.source_url ? (

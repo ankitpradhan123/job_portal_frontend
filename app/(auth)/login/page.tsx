@@ -43,9 +43,9 @@ function LoginForm() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+    <div className="nv-login-split">
       {/* Left: form */}
-      <div style={{ padding: '32px 64px', display: 'flex', flexDirection: 'column', background: 'var(--bg)' }}>
+      <div className="nv-login-panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Wordmark size={24} />
         </div>
@@ -59,7 +59,7 @@ function LoginForm() {
           <span className="nv-eyebrow">Sign in</span>
           <h1
             className="nv-display"
-            style={{ fontSize: 56, lineHeight: 1.0, margin: '14px 0 18px', letterSpacing: '-0.045em' }}
+            style={{ fontSize: 'clamp(36px, 8vw, 56px)', lineHeight: 1.0, margin: '14px 0 18px', letterSpacing: '-0.045em' }}
           >
             Welcome back.
           </h1>
@@ -130,14 +130,8 @@ function LoginForm() {
         </div>
       </div>
 
-      {/* Right: green editorial panel */}
-      <div
-        style={{
-          position: 'relative', background: 'var(--accent)', color: '#fff',
-          padding: '64px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-          overflow: 'hidden',
-        }}
-      >
+      {/* Right: green editorial panel — hidden on mobile */}
+      <div className="nv-login-aside">
         {/* Subtle radial glow */}
         <div style={{
           position: 'absolute', inset: 0, pointerEvents: 'none',
