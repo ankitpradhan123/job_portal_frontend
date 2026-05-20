@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, Suspense, useEffect } from 'react';
+import { useState, Suspense, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { GoogleLogin, type CredentialResponse } from '@react-oauth/google';
 import { Wordmark } from '@/components/common/Wordmark';
@@ -14,10 +14,26 @@ function LoginForm() {
   const { login } = useAuthStore();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [btnWidth, setBtnWidth] = useState(380);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
-  // Login page always renders in light mode regardless of saved preference
+  // Login page always renders in light mode
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', '');
+  }, []);
+
+  // Keep Google button width in sync with its container
+  useEffect(() => {
+    if (!wrapRef.current) return;
+    const measure = () => {
+      if (wrapRef.current) {
+        setBtnWidth(Math.min(380, wrapRef.current.offsetWidth));
+      }
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrapRef.current);
+    return () => ro.disconnect();
   }, []);
 
   const handleSuccess = async (credentialResponse: CredentialResponse) => {
@@ -44,22 +60,105 @@ function LoginForm() {
 
   return (
     <div className="nv-login-split">
-      {/* Left: form */}
+
+      {/* ── Mobile-only green hero ───────────────────────────────────────── */}
+      <div className="nv-login-mobile-hero">
+        {/* Radial glow */}
+        <div style={{
+          position: 'absolute', inset: 0, pointerEvents: 'none',
+          background: 'radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255,255,255,0.09) 0%, transparent 70%)',
+        }} />
+
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          {/* White wordmark */}
+          <div style={{ marginBottom: 22 }}>
+            <span style={{
+              fontFamily: 'var(--font-display)', fontWeight: 700,
+              fontSize: 22, letterSpacing: '-0.045em', color: '#fff',
+            }}>
+              navyan
+              <span style={{
+                display: 'inline-block', width: 4, height: 4, borderRadius: '50%',
+                background: 'rgba(255,255,255,0.65)',
+                marginLeft: 3, verticalAlign: 'super', fontSize: '0',
+              }} />
+            </span>
+          </div>
+
+          {/* Featured job card */}
+          <div style={{
+            background: '#fff', borderRadius: 14, padding: '14px 16px',
+            marginBottom: 24, boxShadow: '0 8px 28px rgba(0,0,0,0.22)',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#22c55e', flexShrink: 0 }} />
+              <span style={{ fontSize: 10, fontWeight: 600, color: '#16a34a', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                Just posted
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 10 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logos/swiggy.png" alt="Swiggy"
+                style={{ width: 30, height: 30, borderRadius: 7, objectFit: 'contain', background: '#fff4ec', padding: 3, flexShrink: 0 }} />
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: '-0.01em', color: '#111', lineHeight: 1.2 }}>
+                  Sr. Product Designer
+                </div>
+                <div style={{ fontSize: 11, color: '#6a7068', marginTop: 2 }}>Swiggy · Bangalore</div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 10, borderTop: '1px solid #e8e8e8' }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: '#111' }}>₹38–55L</span>
+              <span style={{ fontSize: 11, color: '#6a7068' }}>Hybrid · 2h ago</span>
+            </div>
+          </div>
+
+          {/* Quote */}
+          <h2 style={{
+            fontFamily: 'var(--font-display)', fontWeight: 700,
+            fontSize: 'clamp(22px, 6vw, 30px)', lineHeight: 1.1,
+            letterSpacing: '-0.03em', margin: '0 0 16px', color: '#fff',
+          }}>
+            "I stopped checking<br />five tabs a day."
+          </h2>
+
+          {/* Testimonial */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{
+              width: 34, height: 34, borderRadius: 9, flexShrink: 0,
+              background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(4px)',
+              color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+              fontWeight: 700, fontSize: 14, letterSpacing: '-0.02em',
+            }}>
+              P
+            </span>
+            <div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#fff', letterSpacing: '-0.01em' }}>
+                Priya Subramanian
+              </div>
+              <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.65)', marginTop: 2 }}>
+                Senior PM · hired at PhonePe via navyan
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Form panel ───────────────────────────────────────────────────── */}
       <div className="nv-login-panel">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        {/* Wordmark — desktop only (mobile shows it in green hero) */}
+        <div className="nv-hide-mobile" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Wordmark size={24} />
         </div>
 
-        <div
-          style={{
-            flex: 1, display: 'flex', flexDirection: 'column',
-            justifyContent: 'center', maxWidth: 380,
-          }}
-        >
+        <div style={{
+          flex: 1, display: 'flex', flexDirection: 'column',
+          justifyContent: 'center', maxWidth: 380,
+        }}>
           <span className="nv-eyebrow">Sign in</span>
           <h1
             className="nv-display"
-            style={{ fontSize: 'clamp(36px, 8vw, 56px)', lineHeight: 1.0, margin: '14px 0 18px', letterSpacing: '-0.045em' }}
+            style={{ fontSize: 'clamp(32px, 7vw, 56px)', lineHeight: 1.0, margin: '14px 0 18px', letterSpacing: '-0.045em' }}
           >
             Welcome back.
           </h1>
@@ -67,7 +166,7 @@ function LoginForm() {
             navyan uses Google sign-in to keep your account secure — without yet another password to remember.
           </p>
 
-          <div style={{ marginTop: 40 }}>
+          <div style={{ marginTop: 36 }} ref={wrapRef}>
             {loading ? (
               <div
                 className="nv-btn nv-btn-lg"
@@ -87,17 +186,15 @@ function LoginForm() {
                 Verifying…
               </div>
             ) : (
-              <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
-                <GoogleLogin
-                  onSuccess={handleSuccess}
-                  onError={() => setError('Google sign-in failed. Please try again.')}
-                  theme="filled_black"
-                  size="large"
-                  text="continue_with"
-                  shape="rectangular"
-                  width={380}
-                />
-              </div>
+              <GoogleLogin
+                onSuccess={handleSuccess}
+                onError={() => setError('Google sign-in failed. Please try again.')}
+                theme="filled_black"
+                size="large"
+                text="continue_with"
+                shape="rectangular"
+                width={btnWidth}
+              />
             )}
 
             {error && (
@@ -125,12 +222,12 @@ function LoginForm() {
           </div>
         </div>
 
-        <div style={{ fontSize: 12, color: 'var(--muted)' }}>
+        <div className="nv-hide-mobile" style={{ fontSize: 12, color: 'var(--muted)' }}>
           New to navyan? You'll be set up automatically after sign-in.
         </div>
       </div>
 
-      {/* Right: green editorial panel — hidden on mobile */}
+      {/* ── Desktop green panel — right column only ──────────────────────── */}
       <div className="nv-login-aside">
         {/* Subtle radial glow */}
         <div style={{

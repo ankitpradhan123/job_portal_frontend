@@ -295,6 +295,14 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
   padding: 64px; display: flex; flex-direction: column;
   justify-content: space-between; overflow: hidden;
 }
+.nv-login-mobile-hero {
+  display: none; /* shown only on mobile */
+  background: var(--accent);
+  color: #fff;
+  padding: 28px 24px 32px;
+  position: relative;
+  overflow: hidden;
+}
 
 /* Page header row: left title / right action */
 .nv-page-header {
@@ -396,9 +404,10 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
   /* Navbar */
   .nv-navbar-grid { grid-template-columns: auto 1fr auto; gap: 8px; padding: 12px 16px; }
 
-  /* Login */
-  .nv-login-split { grid-template-columns: 1fr; }
-  .nv-login-panel { padding: 24px 20px 40px; }
+  /* Login — stack vertically, show mobile hero, hide desktop aside */
+  .nv-login-split { display: flex; flex-direction: column; }
+  .nv-login-mobile-hero { display: block; }
+  .nv-login-panel { padding: 28px 24px 40px; flex: 1; }
   .nv-login-aside { display: none !important; }
 
   /* Page header */
